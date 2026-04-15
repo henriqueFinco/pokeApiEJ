@@ -35,7 +35,7 @@ Site desenvolvido para capacitação de membros da EJCOMP nas tecnologias utiliz
 ## ✨ Funcionalidades
 
 - **Home** — apresentação do site com logo da PokeAPI, carrossel de notícias dinâmico e menu lateral de navegação
-- **Pokédex** — listagem dos pokémon com imagem, número e nome. Clique em um card para ver os detalhes
+- **Pokédex** — listagem dos 151 pokémons originais com imagem, número e nome. Clique em um card para ver os detalhes
 - **Busca** — pesquisa de pokémon por nome ou ID, exibindo imagem e atributos (HP, Attack, Defense, Special Attack, Special Defense, Speed)
 
 ---
@@ -145,3 +145,62 @@ Em produção, substitua pelo endereço do back-end hospedado:
 ```env
 VITE_API_URL=https://seu-backend.onrender.com
 ```
+
+---
+
+## 🌐 Deploy
+
+| Serviço | Plataforma | URL de exemplo |
+|---------|-----------|----------------|
+| Front-end | [Vercel](https://vercel.com) | `https://pokemon-project.vercel.app` |
+| Back-end | [Render](https://render.com) | `https://pokemon-backend.onrender.com` |
+
+### Configuração no Render (back-end)
+
+| Campo | Valor |
+|-------|-------|
+| Root Directory | `backend` |
+| Build Command | `npm install && npm run build` |
+| Start Command | `npm run start:prod` |
+
+### Configuração na Vercel (front-end)
+
+| Campo | Valor |
+|-------|-------|
+| Root Directory | `frontend` |
+| Framework Preset | Vite |
+| Environment Variable | `VITE_API_URL=https://seu-backend.onrender.com` |
+
+---
+
+## 📡 Rotas da API
+
+Base URL: `http://localhost:3000`
+
+| Método | Rota | Descrição |
+|--------|------|-----------|
+| `GET` | `/pokemon` | Lista os primeiros 151 pokémons |
+| `GET` | `/pokemon?limit=20&offset=0` | Lista com paginação |
+| `GET` | `/pokemon/:nameOrId` | Retorna detalhes de um pokémon pelo nome ou ID |
+
+### Exemplo de resposta — `GET /pokemon/pikachu`
+
+```json
+{
+  "id": 25,
+  "name": "pikachu",
+  "sprite": "https://raw.githubusercontent.com/.../25.png",
+  "stats": [
+    { "name": "hp", "value": 35 },
+    { "name": "attack", "value": 55 },
+    { "name": "defense", "value": 40 },
+    { "name": "special-attack", "value": 50 },
+    { "name": "special-defense", "value": 50 },
+    { "name": "speed", "value": 90 }
+  ]
+}
+```
+
+---
+
+## 👥 Desenvolvido na EJCOMP
